@@ -1,98 +1,83 @@
-Algoritmo Ejercicio_15_Estructura_REPETIR_HASTA_QUE
-	//En una elección escolar participan tres candidatos. Realizar un algoritmo que permita
-	//registrar los votos mediante el siguiente menú:
-	//ELECCIÓN ESCOLAR
-	//1. Votar por candidato A
-	//2. Votar por candidato B
-	//3. Votar por candidato C
-	//4. Finalizar votación
-	//El programa deberá permitir votar hasta que se seleccione la opción 4. Si se ingresa
-	//una opción incorrecta, mostrar un mensaje y volver a solicitarla.
-	//Al finalizar, mostrar la cantidad de votos de cada candidato, el total de votos
-	//registrados, el porcentaje obtenido por cada uno y el candidato ganador.
-	//Si existe un empate en el primer puesto, deberá informarlo.
+Algoritmo Ejercicio_14_Estructura_REPETIR_HASTA_QUE
+	//Realizar un algoritmo que simule un cajero automático con un saldo inicial de
+		//$200.000.
+	//El programa deberá mostrar el siguiente menú:
+		//MENÚ PRINCIPAL
+		
+		//1. Consultar saldo
+		//2. Depositar dinero
+		//3. Retirar dinero
+		//4. Salir
+		//El usuario podrá realizar operaciones hasta seleccionar la opción 4.
+		//El programa deberá verificar que no se pueda retirar más dinero del disponible y que
+	//los depósitos y retiros sean mayores que cero.
 	
-	definir opcion,candidato_a,candidato_b,candidato_c,voto,total Como Entero;
-	definir candidato_ganador Como Entero;
+	//Al finalizar, mostrar el saldo restante y la
+	//cantidad de operaciones exitosas realizadas, sin contar las consultas.
+	
+	definir monto,dinero,operaciones_exitosas Como Real;
+	
+	monto=200000;
 	
 	Repetir
-		mostrar"-----------------------------";
-		mostrar"      ELECCION ESCOLAR       ";
-		mostrar"-----------------------------";
 		
-		mostrar"--------------------------";
-		MOSTRAR"1. Votar por candidato A";
-		mostrar"--------------------------";
-		MOSTRAR"2. Votar por candidato B";
-		mostrar"--------------------------";
-		MOSTRAR"3. Votar por candidato C";
-		mostrar"--------------------------";
-		MOSTRAR"4. Finalizar votación";
-		mostrar"--------------------------";
-		
-		MOSTRAR"Elegi una opcion ";
+		Escribir "========================================";
+        Escribir "             MENÚ PRINCIPAL             ";
+        Escribir "========================================";
+        Escribir "1. Consultar saldo ";
+        Escribir "2. Depositar dinero ";
+        Escribir "3. Retirar dinero ";
+        Escribir "4. Salir ";
+        Escribir "Seleccione una opción: ";
 		leer opcion;
 		
 		Segun opcion Hacer
 			1:
-				leer voto;
-				candidato_a=candidato_a+voto;
+				mostrar"El saldo disponible es de ",monto;
+				
 			2:
-				leer voto;
-				candidato_b=candidato_b+voto;
+				leer dinero;
+				
+				si dinero> 0 Entonces
+					
+					monto=monto+dinero;
+					operaciones_exitosas=operaciones_exitosas+1;
+				sino 
+					mostrar"ingrese un monto mayor a 0: ";
+					leer dinero;
+					
+					monto=monto+dinero;
+					operaciones_exitosas=operaciones_exitosas+1;
+					
+				FinSi
 				
 			3:
-				leer voto;
-				candidato_c=candidato_c+voto;
+				leer dinero;
+				
+				si dinero> 0 Entonces
+					
+					monto=monto+dinero;
+					operaciones_exitosas=operaciones_exitosas+1;
+				sino 
+					mostrar"ingrese un monto mayor a 0: ";
+					leer dinero;
+					
+					monto=monto-dinero;
+					operaciones_exitosas=operaciones_exitosas+1;
+					
+				FinSi
 				
 			4:
-				Mostrar"saliendo de la votacion...."
+				mostrar"SALIENDO DEL SISTEMA....";
 			De Otro Modo:
-				mostrar"Ingrese una opcion valida del 1 al 4";
-				leer opcion;
+				mostrar"Ingrese un opcion valida del 1 al 4 ";
 		Fin Segun
 		
+		
 	Hasta Que opcion=4
-	//mostrar la cantidad de votos de cada candidato, el total de votos
-	//registrados, el porcentaje obtenido por cada uno y el candidato ganador.
-	//Si existe un empate en el primer puesto, deberá informarlo.
-
 	
-	total=candidato_a+candidato_b+candidato_c;
-	
-	mostrar"CANDIDATO A ",candidato_a;
-	MOSTRAR"CANDIDATO B ",candidato_b;
-	MOSTRAR"CANDIDATO C ",candidato_c;
-	mostrar"________________________";
-	mostrar"total de votos ",(total);
-	mostrar"________________________";
-	MOSTRAR"PORCENTAJES ";
-	mostrar"CANDIDATO A ",trunc((candidato_a/total)*100),"%"
-	MOSTRAR"CANDIDATO B ",trunc((candidato_b/total)*100),"%"
-	MOSTRAR"CANDIDATO C ",trunc((candidato_c/total)*100),"%"
-	mostrar"________________________";
-	candidato_ganador=candidato_a
-	
-	si candidato_a=candidato_b o candidato_a=candidato_c o candidato_b=candidato_c Entonces
-		
-		mostrar"HAY UN EMPATE"
-		
-	SINO si candidato_b>candidato_ganador  Entonces
-			candidato_ganador=candidato_b;
-		FinSi
-		
-		si candidato_c>candidato_ganador Entonces
-			candidato_ganador=candidato_c;
-			
-		FinSi
-		
-		mostrar"Candidato ganador: ",candidato_ganador;
-		
-		
-		
-		
-	FinSi
-	
+	mostrar"El saldo restante: ",monto ;
+	mostrar"las operaciones exitosas son: ",operaciones_exitosas;
 	
 	
 FinAlgoritmo
